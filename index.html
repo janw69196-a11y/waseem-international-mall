@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waseem International Mall</title>
+<style>
+body{font-family:Arial;background:#f3f5f7;margin:0;color:#222}
+header{background:#123c70;color:white;text-align:center;padding:22px}
+h1{margin:5px}
+.search{padding:15px;text-align:center}
+input{padding:12px;width:85%;border:1px solid #ccc;border-radius:8px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.product{background:white;padding:12px;border-radius:12px;text-align:center}
+.product img{width:100%;height:110px;object-fit:contain}
+button{background:#087b4b;color:white;border:0;padding:10px;border-radius:7px}
+.cart{background:white;padding:18px;margin:12px;border-radius:12px}
+footer{text-align:center;padding:20px;background:#123c70;color:white}
+</style>
+</head>
+<body>
+<header>
+<h1>Waseem International Mall</h1>
+<p>آن لائن خریداری کا بہترین مرکز</p>
+</header>
+<div class="search">
+<input id="search" placeholder="سامان تلاش کریں">
+</div>
+<div class="products" id="products"></div>
+<div class="cart">
+<h2>آپ کی خریداری</h2>
+<p id="total">کل رقم: 0 روپے</p>
+<button onclick="checkout()">آرڈر کریں</button>
+</div>
+<footer>Waseem International Mall</footer>
+<script>
+const items=[
+{name:"موبائل فون",price:25000},
+{name:"اسمارٹ واچ",price:3500},
+{name:"ہیڈ فون",price:1800},
+{name:"بیگ",price:2200}
+];
+let cart=[];
+function show(){
+let q=document.getElementById("search").value;
+document.getElementById("products").innerHTML=items.filter(x=>x.name.includes(q)).map((x,i)=>`<div class="product"><h3>${x.name}</h3><p>${x.price} روپے</p><button onclick="add('${x.name}')">کارٹ میں ڈالیں</button></div>`).join("");
+}
+function add(name){
+cart.push(items.find(x=>x.name===name));
+document.getElementById("total").innerText="کل رقم: "+cart.reduce((s,x)=>s+x.price,0)+" روپے";
+}
+function checkout(){
+alert("آرڈر کے لیے ایڈمن سے رابطہ کریں۔ ادائیگی کی تصدیق کے بعد آرڈر مکمل ہوگا۔");
+}
+document.getElementById("search").addEventListener("input",show);
+show();
+</script>
+</body>
+</html>
